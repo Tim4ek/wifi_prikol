@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free WiFi</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    .loader {
+      width: 100%;
+      height: 16px;
+      background: #333;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .fill {
+      width: 100%;
+      height: 100%;
+      background: #00d26a;
+      animation: load 2.5s linear forwards;
+    }
+
+    @keyframes load {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .meme {
+      display: none;
+      width: 100%;
+      border-radius: 18px;
+      margin-top: 20px;
+    }
+
+    .final-text {
+      display: none;
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="title">Подключение к Free Wi-Fi</div>
+    <div class="subtitle">Проверяем доступ...</div>
+
+    <div class="loader">
+      <div class="fill"></div>
+    </div>
+
+    <img class="meme" id="meme" src="meme.png" alt="meme">
+    <div class="final-text" id="finalText">Wi-Fi найден 😄</div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.querySelector(".loader").style.display = "none";
+      document.querySelector(".subtitle").style.display = "none";
+      document.getElementById("meme").style.display = "block";
+      document.getElementById("finalText").style.display = "block";
+    }, 2500);
+  </script>
+</body>
+</html>
